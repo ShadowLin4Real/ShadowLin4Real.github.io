@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>SHADOW LIN / PORTFOLIO</title><meta name="description" content="韦林宗 · SHADOW LIN｜商业广告 TVC 与电影叙事作品集"><meta name="theme-color" content="#000000"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23000%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23EAE8E3%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2228%22%20letter-spacing%3D%222%22%3ESL%3C%2Ftext%3E%3C%2Fsvg%3E"><meta property="og:type" content="website"><meta property="og:title" content="SHADOW LIN / PORTFOLIO"><meta property="og:description" content="韦林宗 · SHADOW LIN｜商业广告 TVC 与电影叙事作品集"><meta property="og:url" content="https://ShadowLin4Real.github.io/"><meta property="og:image" content="https://ShadowLin4Real.github.io/assets/stills/tvc_01_instyle_cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ShadowLin4Real.github.io/assets/stills/tvc_01_instyle_cover.jpg"><style>
+:root {
+  --bg-tvc: #000000;
+  --bg-film: #1B1D20;
+  --text-primary: #F2F1ED;
+  --text-secondary: rgba(242, 241, 237, 0.76);
+  --text-muted: rgba(242, 241, 237, 0.44);
+  --accent: #C8B89A;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --font-serif: "Cormorant Garamond", "Songti SC", "STSong", "Didot", "Bodoni 72", "Georgia", serif;
+  --font-mono: "SF Mono", "Menlo", ui-monospace, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  background: #000000;
+  color: var(--text-primary);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: #000000;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Minimalist Floating Top Nav (Desktop >= 768px) */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+  height: 52px;
+  padding: 0 42px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.0) 100%);
+  pointer-events: none;
+  transition: right 0.2s ease, top 0.2s ease;
+}
+.topbar > * { pointer-events: auto; }
+.brand {
+  text-decoration: none; color: rgba(242, 241, 237, 0.90);
+  font-size: 11.5px; font-weight: 400; letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+  user-select: none;
+}
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a, .nav button {
+  background: none; border: none; color: rgba(242, 241, 237, 0.56);
+  font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.20em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer;
+  padding-bottom: 3px; border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+}
+.nav a:hover, .nav button:hover { color: rgba(255,255,255,0.88); }
+.nav a.active {
+  color: #FFFFFF;
+  font-weight: 500;
+  border-bottom-color: rgba(255, 255, 255, 0.72);
+}
+
+/* Section Themes: TVC Pure Black #000000 | Narrative 18% Cinema Gray #1B1D20 */
+.section-tvc { background: var(--bg-tvc); }
+.section-narrative { background: var(--bg-film); }
+.project-block { position: relative; }
+.project-block.sec-tvc { background: var(--bg-tvc); }
+.project-block.sec-narrative { background: var(--bg-film); }
+
+/* 100% Full-Bleed Clean 16:9 Widescreen Cover Locked Across ALL Viewports (Desktop & Mobile!) */
+.cover-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 0;
+  max-height: 100vh;
+  overflow: hidden;
+  background: #000000;
+  --stage-scale: 1;
+}
+.cover-stage.sec-narrative { background: var(--bg-film); }
+.cover-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform-origin: center center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.studio-active .cover-img { transition: none; }
+body:not(.studio-active) .cover-stage:hover .cover-img { filter: brightness(1.02); }
+
+/* Soft Top & Bottom Black Vignette Gradients (v2 aesthetic, ZERO 1px lines, ZERO hard bars) */
+.cover-veil-tvc {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.22) 18%, rgba(0,0,0,0) 38%),
+    linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.24) 20%, rgba(0,0,0,0) 44%);
+}
+.cover-veil-narrative {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.22) 18%, rgba(0,0,0,0) 38%),
+    linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.24) 22%, rgba(0,0,0,0) 46%),
+    linear-gradient(to right, rgba(12,14,17,0.42) 0%, rgba(12,14,17,0.14) 36%, rgba(12,14,17,0) 64%);
+}
+
+/* 1440px Logical Design Canvas Scaled 1:1 Proportionally Across ALL Widths (1920 -> 1440 -> 1280 -> 390px!) */
+.cover-texts-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1440px;
+  height: calc(100% / var(--stage-scale, 1));
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: 0 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* Unified Keynote Text Box (ZERO background box, 1:1 isomorphic coordinates & typography!) */
+.kbox {
+  position: absolute;
+  z-index: 12;
+  max-width: 78%;
+  background: transparent;
+  border: none;
+  outline: none;
+  pointer-events: auto;
+}
+.kbox.align-left { text-align: left; }
+.kbox.align-center { transform: translateX(-50%); text-align: center; }
+.kbox.align-right { transform: translateX(-100%); text-align: right; }
+.kbox.font-sans .kbox-text { font-family: var(--font-sans); }
+.kbox.font-serif .kbox-text { font-family: var(--font-serif); }
+.kbox.font-mono .kbox-text { font-family: var(--font-mono); }
+
+.kbox-text {
+  font-size: var(--fs, 32px);
+  white-space: pre;
+  word-break: keep-all;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.42);
+  outline: none;
+  min-width: 16px;
+  min-height: 1em;
+}
+.kbox.is-italic .kbox-text { font-style: italic; }
+.kbox.is-upper .kbox-text { text-transform: uppercase; }
+
+/* Interior Stills Area — Strict Intra-Project Uniform Aspect Ratio (--project-ar) */
+.stills-stage { padding: 46px 52px 76px; }
+.stills-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; gap: 16px;
+}
+.stills-proj-name {
+  font-size: 13px; font-weight: 400; letter-spacing: 0.16em;
+  color: rgba(242, 241, 237, 0.62);
+}
+.stills-proj-name.serif { font-family: var(--font-serif); font-size: 15px; }
+.view-switch { display: inline-flex; gap: 18px; }
+.view-switch button {
+  background: none; border: none; color: var(--text-muted);
+  font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em;
+  padding: 4px 0; border-bottom: 1px solid transparent; cursor: pointer;
+  transition: all 0.18s ease;
+}
+.view-switch button.active { color: var(--text-primary); border-bottom-color: rgba(242,241,237,0.55); }
+
+/* 02 Horizontal Film Scroll — STRICT Intra-Project Uniform Aspect Ratio */
+.film-scroll {
+  display: flex; overflow-x: auto; overflow-y: hidden;
+  padding-bottom: 12px; scroll-snap-type: x proximity;
+  scrollbar-width: thin; scrollbar-color: rgba(242,241,237,0.20) transparent;
+}
+.film-scroll::-webkit-scrollbar { height: 4px; }
+.film-scroll::-webkit-scrollbar-thumb { background: rgba(242,241,237,0.20); border-radius: 2px; }
+.scroll-item { position: relative; flex: 0 0 auto; scroll-snap-align: start; cursor: pointer; }
+.scroll-frame {
+  height: 340px;
+  aspect-ratio: var(--project-ar, 1.7778);
+  overflow: hidden;
+  background: #080808;
+}
+.sec-narrative .scroll-frame { background: #141619; }
+.scroll-frame img {
+  width: 100%; height: 100%; display: block; object-fit: cover;
+  transition: opacity 0.2s ease, transform 0.35s ease;
+}
+.scroll-item:hover .scroll-frame img { opacity: 0.92; transform: scale(1.015); }
+
+/* 03 Contact Sheet Grid — STRICT Intra-Project Uniform Aspect Ratio */
+.contact-grid { display: grid; align-items: stretch; }
+.contact-card { position: relative; cursor: pointer; }
+.contact-frame {
+  width: 100%;
+  aspect-ratio: var(--project-ar, 1.7778);
+  overflow: hidden;
+  background: #080808;
+}
+.sec-narrative .contact-frame { background: #141619; }
+.contact-frame img {
+  width: 100%; height: 100%; display: block; object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+.contact-card:hover .contact-frame img { transform: scale(1.016); opacity: 0.94; }
+
+/* Minimalist Contact Footer */
+.footer {
+  background: #000000;
+  padding: 84px 52px 92px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+}
+.footer-name { font-family: var(--font-serif); font-size: 32px; letter-spacing: 0.16em; color: var(--text-primary); margin-bottom: 6px; }
+.footer-en { font-size: 11px; letter-spacing: 0.26em; color: var(--text-muted); margin-bottom: 26px; }
+.footer-contacts { display: flex; flex-wrap: wrap; gap: 32px; font-size: 12px; letter-spacing: 0.12em; color: var(--text-secondary); }
+.footer-contacts span strong { color: var(--text-muted); font-weight: 400; margin-right: 8px; letter-spacing: 0.18em; }
+
+/* Lightbox Modal */
+.modal {
+  position: fixed; inset: 0; z-index: 180;
+  background: rgba(8, 9, 11, 0.96);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 28px 44px;
+}
+.modal-top {
+  position: absolute; top: 22px; left: 44px; right: 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; letter-spacing: 0.18em; color: var(--text-secondary);
+}
+.modal-close, .modal-nav button {
+  background: none; border: 1px solid rgba(242,241,237,0.22); color: var(--text-primary);
+  padding: 6px 15px; font-size: 11px; letter-spacing: 0.16em; cursor: pointer;
+}
+.modal-media { max-width: 92vw; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
+.modal-nav {
+  position: absolute; bottom: 24px; left: 44px; right: 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.5px; letter-spacing: 0.16em; color: var(--text-muted);
+}
+.hidden { display: none !important; }
+
+/* =========================================================================
+   MOBILE PORTRAIT (< 768px, iPhone / WeChat / Safari 390px)
+   SITUATION 1 LOCKED: 100% 16:9 WIDESCREEN ORIGINAL FRAME + 1:1 PROPORTIONAL TEXT + 38px STICKY BAR ABOVE CANVAS!
+   ========================================================================= */
+@media (max-width: 767px) {
+  .topbar {
+    position: sticky; top: 0; left: auto; right: auto;
+    height: 38px;
+    padding: 0 14px;
+    flex-direction: row; align-items: center; justify-content: space-between;
+    background: #000000;
+    pointer-events: auto;
+  }
+  .brand { font-size: 9.5px; letter-spacing: 0.14em; white-space: nowrap; text-shadow: none; }
+  .nav { gap: 12px; }
+  .nav a, .nav button { font-size: 9.5px; letter-spacing: 0.12em; white-space: nowrap; text-shadow: none; }
+  .section-tvc, .section-narrative, .footer { scroll-margin-top: 38px; }
+  .cover-stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    max-height: 100vh;
+  }
+  .stills-stage { padding: 20px 14px 36px; }
+  .stills-bar { margin-bottom: 14px; gap: 10px; }
+  .stills-proj-name { font-size: 11.5px; letter-spacing: 0.12em; }
+  .stills-proj-name.serif { font-size: 13px; }
+  .view-switch { gap: 14px; }
+  .view-switch button { font-size: 10px; }
+  .scroll-frame { height: 152px; }
+  .contact-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .footer { padding: 44px 16px 52px; flex-direction: column; align-items: flex-start; }
+  .footer-name { font-size: 26px; }
+  .footer-contacts { flex-direction: column; gap: 10px; }
+  .modal { padding: 20px 16px; }
+  .modal-top, .modal-nav { left: 16px; right: 16px; }
+}
+</style></head><body><header class="topbar"><a class="brand" href="#tvc">SHADOW LIN / PORTFOLIO</a><nav class="nav"><a href="#tvc" class="active">TVC</a><a href="#narrative">NARRATIVE</a><a href="#contact">CONTACT</a></nav></header><main id="appRoot"></main><footer class="footer" id="contact"><div><div class="footer-name">韦林宗</div><div class="footer-en">SHADOW LIN</div><div class="footer-contacts"><span><strong>WECHAT</strong>ShadowLin4Real</span><span><strong>EMAIL</strong>429325348@qq.com</span><span><strong>PHONE</strong>+86 19978203911</span></div></div></footer><div class="modal hidden" id="lightboxModal"><div class="modal-top"><span id="lbCaption"></span><button class="modal-close" id="lbClose">CLOSE [ESC]</button></div><img class="modal-media" id="lbImg"/><div class="modal-nav"><button id="lbPrev">← PREV</button><span id="lbCounter"></span><button id="lbNext">NEXT →</button></div></div><script>const STATE={"schema_version":"portfolio_v7_web_keynote","brand":{"header_text":"SHADOW LIN / PORTFOLIO","name_cn":"韦林宗","name_en":"SHADOW LIN","wechat":"ShadowLin4Real","email":"429325348@qq.com","phone":"+86 19978203911"},"showreel":{"enabled":false,"label":"SHOWREEL","src":""},"projects":[{"id":"tvc_01_instyle","section":"tvc","title":"InStyle & 梅耶·马斯克","cover_src":"assets/stills/tvc_01_instyle_cover.jpg","cover_mask":{"scale":1.14,"x":7.04,"y":7},"native_ar":1.7778,"project_ar":1.7778,"layout":{"stills_mode":"scroll","grid_cols":3,"grid_gap":20},"texts":[{"id":"tb_eyebrow","text":"MAYE MUSK","x":4.2,"y":47.5,"font":"sans","weight":400,"size":20,"lh":1.2,"ls":0.24,"align":"left","color":"#F4F2EC","opacity":0.78,"italic":false,"uppercase":true,"visible":true},{"id":"tb_title","text":"InStyle & 梅耶·马斯克","x":4,"y":51.9,"font":"sans","weight":500,"size":65,"lh":1.12,"ls":0.04,"align":"left","color":"#FFFFFF","opacity":1,"italic":false,"uppercase":false,"visible":true},{"id":"tb_role","text":"Cinematographer","x":19.5,"y":62.8,"font":"mono","weight":400,"size":21,"lh":1.4,"ls":0.05,"align":"right","color":"#FFFFFF","opacity":0.4,"italic":false,"uppercase":false,"visible":true}],"frames":[{"index":1,"src":"assets/stills/tvc_01_instyle_01.jpg","w":1920,"h":1080,"ar":1.7778},{"index":2,"src":"assets/stills/tvc_01_instyle_02.jpg","w":1920,"h":1080,"ar":1.7778},{"index":3,"src":"assets/stills/tvc_01_instyle_03.jpg","w":1920,"h":1080,"ar":1.7778},{"index":4,"src":"assets/stills/tvc_01_instyle_04.jpg","w":1920,"h":1080,"ar":1.7778},{"index":5,"src":"assets/stills/tvc_01_instyle_05.jpg","w":1920,"h":1080,"ar":1.7778},{"index":6,"src":"assets/stills/tvc_01_instyle_06.jpg","w":1920,"h":1080,"ar":1.7778}]},{"id":"tvc_02_lianyu","section":"tvc","title":"恋与制作人 & 贝克街来信","cover_src":"assets/stills/tvc_02_lianyu_01.jpg","cover_mask":{"scale":1.1,"x":1.52,"y":-5},"native_ar":1.9851,"project_ar":2,"layout":{"stills_mode":"scroll","grid_cols":3,"grid_gap":20},"texts":[{"id":"tb_title","text":"恋与制作人 & 贝克街来信","x":3.2,"y":6.2,"font":"sans","weight":500,"size":55,"lh":1.12,"ls":0.04,"align":"left","color":"#FFFFFF","opacity":0.8,"italic":false,"uppercase":false,"visible":true},{"id":"tb_role","text":"Cinematographer","x":21,"y":15.9,"font":"sans","weight":400,"size":21,"lh":1.4,"ls":0.22,"align":"right","color":"#A8AEB8","opacity":0.48,"italic":false,"uppercase":false,"visible":true}],"frames":[{"index":1,"src":"assets/stills/tvc_02_lianyu_01.jpg","w":2930,"h":1476,"ar":1.9851},{"index":2,"src":"assets/stills/tvc_02_lianyu_02.jpg","w":2922,"h":1490,"ar":1.9611},{"index":3,"src":"assets/stills/tvc_02_lianyu_03.jpg","w":2928,"h":1484,"ar":1.973},{"index":4,"src":"assets/stills/tvc_02_lianyu_04.jpg","w":2922,"h":1470,"ar":1.9878},{"index":5,"src":"assets/stills/tvc_02_lianyu_05.jpg","w":2924,"h":1482,"ar":1.973},{"index":6,"src":"assets/stills/tvc_02_lianyu_06.jpg","w":2922,"h":1482,"ar":1.9717}]},{"id":"tvc_03_xiuzheng","section":"tvc","title":"修正药业 & 庞博","cover_src":"assets/stills/tvc_03_xiuzheng_01.jpg","cover_mask":{"scale":1,"x":0,"y":0},"native_ar":1.7778,"project_ar":1.7778,"layout":{"stills_mode":"scroll","grid_cols":3,"grid_gap":20},"texts":[{"id":"tb_title","text":"修正药业 & 庞博","x":2,"y":60.8,"font":"sans","weight":500,"size":54,"lh":1.12,"ls":0.04,"align":"left","color":"#C8B89A","opacity":0.84,"italic":false,"uppercase":false,"visible":true},{"id":"tb_role","text":"Cinematographer","x":19.7,"y":70.3,"font":"serif","weight":600,"size":23,"lh":1.4,"ls":0.2,"align":"right","color":"#7C828D","opacity":0.8,"italic":false,"uppercase":false,"visible":true}],"frames":[{"index":1,"src":"assets/stills/tvc_03_xiuzheng_01.jpg","w":1920,"h":1080,"ar":1.7778},{"index":2,"src":"assets/stills/tvc_03_xiuzheng_02.jpg","w":1920,"h":1080,"ar":1.7778},{"index":3,"src":"assets/stills/tvc_03_xiuzheng_03.jpg","w":1920,"h":1080,"ar":1.7778},{"index":4,"src":"assets/stills/tvc_03_xiuzheng_04.jpg","w":1920,"h":1080,"ar":1.7778},{"index":5,"src":"assets/stills/tvc_03_xiuzheng_05.jpg","w":1920,"h":1080,"ar":1.7778}]},{"id":"film_01_wuheyou","section":"narrative","title":"无何有地","cover_src":"assets/stills/film_01_wuheyou_01.jpg","cover_mask":{"scale":1,"x":0,"y":0},"native_ar":2.35,"project_ar":2.35,"layout":{"stills_mode":"scroll","grid_cols":3,"grid_gap":20},"texts":[{"id":"tb_title","text":"无何有地","x":66.7,"y":56.6,"font":"serif","weight":400,"size":76,"lh":1.06,"ls":0.08,"align":"left","color":"#F4F2EC","opacity":0.72,"italic":false,"uppercase":false,"visible":true},{"id":"tb_sub","text":"Nature Finds a Way","x":68.1,"y":68,"font":"serif","weight":400,"size":26,"lh":1.2,"ls":0.06,"align":"left","color":"#F4F2EC","opacity":0.8,"italic":true,"uppercase":false,"visible":true},{"id":"tb_role","text":"Director of Photography","x":68.1,"y":74.3,"font":"serif","weight":600,"size":17,"lh":1.5,"ls":0.2,"align":"left","color":"#A8AEB8","opacity":0.72,"italic":false,"uppercase":false,"visible":true}],"frames":[{"index":1,"src":"assets/stills/film_01_wuheyou_01.jpg","w":2538,"h":1080,"ar":2.35},{"index":4,"src":"assets/stills/film_01_wuheyou_04.jpg","w":1720,"h":964,"ar":1.7842},{"index":6,"src":"assets/stills/film_01_wuheyou_06.jpg","w":1958,"h":785,"ar":2.4943},{"index":2,"src":"assets/stills/film_01_wuheyou_02.jpg","w":2538,"h":1080,"ar":2.35},{"index":3,"src":"assets/stills/film_01_wuheyou_03.jpg","w":1702,"h":954,"ar":1.7841},{"index":5,"src":"assets/stills/film_01_wuheyou_05.jpg","w":1758,"h":778,"ar":2.2596}]},{"id":"film_02_kuangyeshi","section":"narrative","title":"狂野式","cover_src":"assets/stills/film_02_kuangyeshi_01.jpg","cover_mask":{"scale":1,"x":0,"y":0},"native_ar":1.3333,"project_ar":1.3333,"layout":{"stills_mode":"scroll","grid_cols":3,"grid_gap":20},"texts":[{"id":"tb_title","text":"狂野式","x":5,"y":42,"font":"serif","weight":400,"size":84,"lh":1.06,"ls":0.08,"align":"left","color":"#F4F2EC","opacity":1,"italic":false,"uppercase":false,"visible":true},{"id":"tb_role","text":"Director of Photography","x":5.3,"y":56.1,"font":"sans","weight":500,"size":15.5,"lh":1.5,"ls":0.18,"align":"left","color":"#F4F2EC","opacity":0.86,"italic":false,"uppercase":false,"visible":true},{"id":"tb_1797695517936_80","text":"Gaffer","x":24.8,"y":56.4,"font":"serif","weight":400,"size":18,"lh":1.2,"ls":0.06,"align":"center","color":"#A8AEB8","opacity":1,"italic":false,"uppercase":false,"visible":true}],"frames":[{"index":1,"src":"assets/stills/film_02_kuangyeshi_01.jpg","w":2880,"h":2160,"ar":1.3333},{"index":4,"src":"assets/stills/film_02_kuangyeshi_04.jpg","w":2880,"h":2160,"ar":1.3333},{"index":2,"src":"assets/stills/film_02_kuangyeshi_02.jpg","w":2880,"h":2160,"ar":1.3333},{"index":3,"src":"assets/stills/film_02_kuangyeshi_03.jpg","w":2880,"h":2160,"ar":1.3333},{"index":5,"src":"assets/stills/film_02_kuangyeshi_05.jpg","w":2880,"h":2160,"ar":1.3333},{"index":6,"src":"assets/stills/film_02_kuangyeshi_06.jpg","w":2880,"h":2160,"ar":1.3333}]},{"id":"film_03_dongsiliubiangou","section":"narrative","title":"冻死路边狗","cover_src":"assets/stills/film_03_dongsiliubiangou_01.jpg","cover_mask":{"scale":1,"x":0,"y":0},"native_ar":1.5,"project_ar":1.5,"layout":{"stills_mode":"scroll","grid_cols":3,"grid_gap":20},"texts":[{"id":"tb_title","text":"冻死路边狗","x":59.7,"y":41.9,"font":"serif","weight":400,"size":64,"lh":1.06,"ls":0.08,"align":"left","color":"#F4F2EC","opacity":1,"italic":false,"uppercase":false,"visible":true},{"id":"tb_sub","text":"No Country for Dogs","x":68.7,"y":52.1,"font":"serif","weight":400,"size":22,"lh":1.2,"ls":0.06,"align":"left","color":"#F4F2EC","opacity":0.84,"italic":true,"uppercase":false,"visible":true},{"id":"tb_role","text":"Gaffer","x":78.9,"y":57,"font":"sans","weight":600,"size":15.5,"lh":1.5,"ls":0.2,"align":"left","color":"#A8AEB8","opacity":1,"italic":false,"uppercase":false,"visible":true},{"id":"tb_award","text":"FIRST 先锋创作单元入围","x":69.9,"y":61.7,"font":"sans","weight":600,"size":14.5,"lh":1.5,"ls":0.16,"align":"left","color":"#C8B89A","opacity":1,"italic":false,"uppercase":false,"visible":true}],"frames":[{"index":1,"src":"assets/stills/film_03_dongsiliubiangou_01.jpg","w":1620,"h":1080,"ar":1.5},{"index":2,"src":"assets/stills/film_03_dongsiliubiangou_02.jpg","w":1620,"h":1080,"ar":1.5},{"index":3,"src":"assets/stills/film_03_dongsiliubiangou_03.jpg","w":1620,"h":1080,"ar":1.5},{"index":4,"src":"assets/stills/film_03_dongsiliubiangou_04.jpg","w":1620,"h":1080,"ar":1.5},{"index":5,"src":"assets/stills/film_03_dongsiliubiangou_05.jpg","w":1620,"h":1080,"ar":1.5},{"index":6,"src":"assets/stills/film_03_dongsiliubiangou_06.jpg","w":1620,"h":1080,"ar":1.5}]}]};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const renderBox=tb=>{
+  if(tb.visible===false||!tb.text)return '';
+  const cls='kbox align-'+(tb.align||'left')+' font-'+(tb.font||'sans')+(tb.italic?' is-italic':'')+(tb.uppercase?' is-upper':'');
+  const st='left:'+tb.x+'%;top:'+tb.y+'%;';
+  const tst='--fs:'+tb.size+'px;font-weight:'+(tb.weight||400)+';line-height:'+(tb.lh||1.15)+';letter-spacing:'+(tb.ls!=null?tb.ls:0.04)+'em;color:'+(tb.color||'#FFFFFF')+';opacity:'+(tb.opacity!=null?tb.opacity:1)+';';
+  return '<div class="'+cls+'" style="'+st+'"><div class="kbox-text" style="'+tst+'">'+esc(tb.text)+'</div></div>';
+};
+let pOrder=0;
+const renderP=p=>{
+  const isFirst=(pOrder++===0);
+  const tvc=p.section==='tvc',sc=tvc?'sec-tvc':'sec-narrative',lb=p.layout||{};
+  const mode=lb.stills_mode||'scroll',cols=lb.grid_cols||3,gap=lb.grid_gap||20;
+  const par=p.project_ar||p.native_ar||1.7778;
+  const cs=p.cover_src||(p.frames[0]?p.frames[0].src:'');
+  const cm=p.cover_mask||{scale:1,x:0,y:0};
+  const imgTf='transform:translate('+cm.x+'%,'+cm.y+'%) scale('+cm.scale+');';
+  const covAttr=isFirst?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"';
+  let h='<article class="project-block '+sc+'" style="--project-ar:'+par+';"><div class="cover-stage '+sc+'"><img class="cover-img" src="'+esc(cs)+'" style="'+imgTf+'" alt="'+esc(p.title)+'" '+covAttr+'/><div class="'+(tvc?'cover-veil-tvc':'cover-veil-narrative')+'"></div>';
+  h+='<div class="cover-texts-layer">'+(p.texts||[]).map(renderBox).join('')+'</div>';
+  h+='</div><div class="stills-stage"><div class="stills-bar"><div class="stills-proj-name '+(tvc?'':'serif')+'">'+esc(p.title)+'</div><div class="view-switch" data-sw="'+p.id+'"><button class="'+(mode==='scroll'?'active':'')+'" data-m="scroll">横向画卷</button><button class="'+(mode==='grid'?'active':'')+'" data-m="grid">接触印相</button></div></div>';
+  h+='<div class="'+(mode==='scroll'?'':'hidden')+'" data-vs="'+p.id+'"><div class="film-scroll" style="gap:'+gap+'px;">'+p.frames.map((f,i)=>'<div class="scroll-item" data-lb="'+p.id+':'+i+'"><div class="scroll-frame"><img src="'+esc(f.src)+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async"/></div></div>').join('')+'</div></div>';
+  h+='<div class="'+(mode==='grid'?'':'hidden')+'" data-vg="'+p.id+'"><div class="contact-grid" style="grid-template-columns:repeat('+cols+',1fr);gap:'+gap+'px;">'+p.frames.map((f,i)=>'<div class="contact-card" data-lb="'+p.id+':'+i+'"><div class="contact-frame"><img src="'+esc(f.src)+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async"/></div></div>').join('')+'</div></div>';
+  return h+'</div></article>';
+};
+if(STATE.showreel&&STATE.showreel.enabled){
+  const nav=document.querySelector('.nav');
+  if(nav){
+    const btn=document.createElement('button');
+    btn.textContent=STATE.showreel.label||'SHOWREEL';
+    btn.onclick=()=>{if(STATE.showreel.src)window.open(STATE.showreel.src,'_blank','noopener');};
+    nav.insertBefore(btn,nav.lastElementChild);
+  }
+}
+const tvcs=STATE.projects.filter(x=>x.section==='tvc'),films=STATE.projects.filter(x=>x.section!=='tvc');
+document.getElementById('appRoot').innerHTML='<section class="section-tvc" id="tvc">'+tvcs.map(renderP).join('')+'</section><section class="section-narrative" id="narrative">'+films.map(renderP).join('')+'</section>';
+const syncStageScale=()=>{document.querySelectorAll('.cover-stage').forEach(st=>{const w=st.clientWidth||1440;const sc=Math.max(0.18,Math.min(2.0,w/1440));st.style.setProperty('--stage-scale',sc.toFixed(6));});};
+syncStageScale();
+window.addEventListener('resize',syncStageScale);
+if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(syncStageScale);ro.observe(document.getElementById('appRoot'));}
+document.querySelectorAll('[data-sw]').forEach(sw=>{const id=sw.dataset.sw;sw.querySelectorAll('button').forEach(b=>b.onclick=()=>{sw.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('[data-vs="'+id+'"]').classList.toggle('hidden',b.dataset.m!=='scroll');document.querySelector('[data-vg="'+id+'"]').classList.toggle('hidden',b.dataset.m!=='grid');});});
+let lp=null,li=0;const lbM=document.getElementById('lightboxModal');
+const upd=()=>{document.getElementById('lbImg').src=lp.frames[li].src;document.getElementById('lbCaption').textContent=lp.title;document.getElementById('lbCounter').textContent=(li+1)+' / '+lp.frames.length;};
+document.querySelectorAll('[data-lb]').forEach(el=>el.onclick=()=>{const x=el.dataset.lb.split(':');lp=STATE.projects.find(p=>p.id===x[0]);li=+x[1];upd();lbM.classList.remove('hidden');});
+document.getElementById('lbClose').onclick=()=>lbM.classList.add('hidden');
+document.getElementById('lbPrev').onclick=()=>{if(lp){li=(li-1+lp.frames.length)%lp.frames.length;upd();}};
+document.getElementById('lbNext').onclick=()=>{if(lp){li=(li+1)%lp.frames.length;upd();}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lbM.classList.add('hidden');});
+let navLockUntil=0;
+const navLinks=Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+const setAct=h=>navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===h));
+navLinks.forEach(a=>a.addEventListener('click',()=>{setAct(a.getAttribute('href'));navLockUntil=Date.now()+750;}));
+let spyRaf=0;
+const syncNav=()=>{
+  spyRaf=0;if(Date.now()<navLockUntil)return;
+  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-40){setAct('#contact');return;}
+  const trigger=window.innerWidth<768?64:115;
+  for(const id of ['#contact','#narrative','#tvc']){const el=document.querySelector(id);if(el&&el.getBoundingClientRect().top<=trigger){setAct(id);return;}}
+  setAct('#tvc');
+};
+window.addEventListener('scroll',()=>{if(!spyRaf)spyRaf=requestAnimationFrame(syncNav);},{passive:true});
+window.addEventListener('hashchange',()=>{const h=window.location.hash;if(['#tvc','#narrative','#contact'].includes(h)){setAct(h);navLockUntil=Date.now()+750;}});
+</script></body></html>
